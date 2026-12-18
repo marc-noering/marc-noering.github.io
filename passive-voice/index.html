@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  ÜBUNGSSEITEN-VORLAGE – Hinweis für Claude:
+  Eine einzige Datei, läuft ohne Server, ohne Konto, ohne Internet-Dienste (Fortschritt im Browser gespeichert).
+  ALLE Inhalte stehen im Block CONFIG weiter unten. Für eine neue Übungsseite normalerweise nur CONFIG austauschen
+  (Titel, Fach, Klasse, Themen, Aufgaben, Spickzettel, Texte) und die Farben in :root anpassen.
+  Die Beispielinhalte („Einheiten & Umrechnen“) sind nur ein Platzhalter – komplett ersetzen.
+  Details: ANLEITUNG-FUER-CLAUDE.txt
+-->
+<title>The Passive Voice · Practice</title>
+<style>
+:root{
+  --bg:#f5f7fb;--card:#fff;--soft:#fbfaf7;--ink:#16161d;--mut:#64636c;--line:#e7e3da;--line2:#d8d3c7;
+  --acc:#1f4e9c;--acc2:#163c7a;--accSoft:#e8effb;--ok:#14855a;--okSoft:#e3f5ec;--bad:#c2410c;--badSoft:#fff0e6;
+  --gold:#b7791f;--goldSoft:#fff6df;--r:16px;
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;margin:0}
+.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* App-Leiste: Level, XP, Serie, Abzeichen */
+.appbar{position:sticky;top:0;z-index:20;background:#f5f7fbe8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.appbarIn{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{font:700 18px var(--serif);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font:600 12px var(--sans);color:var(--mut)}
+.hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hudItem{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.hudItem b{font-weight:800}
+.lvlBar{width:60px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.lvlBar i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s}
+
+/* Startbereich */
+.hero{padding:44px 0 10px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:8px 0 10px}
+.hero p{font-size:18px;color:var(--mut);max-width:640px;margin:0}
+.section{margin-top:34px}
+.section h2{font-size:26px;margin-bottom:4px}
+.section>p{margin:0 0 16px;color:var(--mut)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;transition:.15s}
+.level:hover{transform:translateY(-1px);border-color:var(--line2)}
+.level.active{border-color:var(--acc);background:var(--accSoft)}
+.level b{display:block;font-size:18px}.level span{color:var(--mut);font-size:14px}
+.missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.mission{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;transition:.15s}
+.mission:hover{transform:translateY(-1px);border-color:var(--line2);box-shadow:0 6px 18px #0000000d}
+.mIcon{font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:var(--soft);border-radius:12px}
+.mission b{display:block;font-size:16px}.mission small{color:var(--mut)}
+.ring{--p:0;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring:after{content:attr(data-t);width:32px;height:32px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:800}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}.btn.primary:hover{background:var(--acc2)}
+.btn.ghost{background:transparent}
+
+/* Spiel */
+.game{scroll-margin-top:80px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;margin:28px 0;box-shadow:0 10px 30px #00000010}
+.gameHead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.gameHead h2{font-size:28px}.gameHead .meta{color:var(--mut);font-size:14px}
+.dots{display:flex;gap:6px;margin:4px 0 18px}.dots i{flex:1;height:7px;border-radius:9px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:#f0a37a}.dots i.now{background:var(--acc)}
+.promptCard{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:center}
+.typeTag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:var(--accSoft);border-radius:99px;padding:3px 10px;margin-bottom:12px}
+.prompt{font-size:22px;line-height:1.5}
+.blank{width:150px;font:inherit;font-size:20px;text-align:center;border:none;border-bottom:3px solid var(--acc);background:transparent;padding:2px 6px;outline:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;text-align:left}
+.choice:hover{border-color:var(--line2)}.choice.sel{border-color:var(--acc);background:var(--accSoft)}
+.choice.right{border-color:var(--ok);background:var(--okSoft)}.choice.wrong{border-color:var(--bad);background:var(--badSoft)}
+.sortList{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:16px auto 0}
+.sortItem{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left}
+.sortItem span{flex:1;font-weight:600}.sortItem button{border:1px solid var(--line);background:var(--soft);border-radius:8px;width:34px;height:30px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.feedback{min-height:54px;margin-top:16px;border-radius:14px;padding:12px 16px;font-weight:600;display:none}
+.feedback.ok{display:block;background:var(--okSoft);color:var(--ok)}
+.feedback.bad{display:block;background:var(--badSoft);color:var(--bad)}
+.feedback.info{display:block;background:var(--goldSoft);color:var(--gold)}
+.feedback small{display:block;font-weight:500;color:var(--ink);margin-top:4px}
+.result{text-align:center;padding:10px 0}
+.stars{font-size:46px;letter-spacing:6px;margin:6px 0}
+.result h2{font-size:32px}.result p{color:var(--mut)}
+
+/* Abzeichen + Toast + Konfetti */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.badge .e{font-size:30px}.badge b{display:block;font-size:14px}.badge small{color:var(--mut);font-size:12px}
+.badge.locked{opacity:.35;filter:grayscale(1)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 10px 30px #0004;transition:transform .35s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}.pop{animation:pop .4s}
+
+/* Spickzettel */
+.cheat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.cheat h3{font-size:18px;margin:14px 0 6px}.cheat h3:first-child{margin-top:0}
+.cheat table{width:100%;border-collapse:collapse;font-size:15px}.cheat td,.cheat th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.cheat th{background:var(--soft)}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 30px}
+@media(max-width:720px){.levels{grid-template-columns:1fr}.hud .lbl{display:none}.game{padding:18px}.prompt{font-size:19px}.brand small{display:none}}
+@media print{.appbar,.hero,.section:not(.printMe),.game,footer,.tools,.noPrint{display:none!important}body{background:#fff}.cheat{border:none;padding:0}}
+</style>
+</head>
+<body>
+
+<header class="appbar"><div class="wrap appbarIn">
+  <div class="brand" id="brand">Practice<small></small></div>
+  <div class="hud">
+    <div class="hudItem" title="Your level">🎖️ <span class="lbl">Level</span> <b id="lvl">1</b><div class="lvlBar"><i id="lvlBar"></i></div></div>
+    <div class="hudItem" title="Experience points">⭐ <b id="xp">0</b><span class="lbl">XP</span></div>
+    <div class="hudItem" title="Correct answers in a row">🔥 <b id="streak">0</b></div>
+    <div class="hudItem" title="Badges">🏅 <b id="badgeCount">0</b></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </section>
+
+  <section class="section">
+    <h2>1 · Choose your level</h2>
+    <p>You can switch at any time. Higher levels earn more XP.</p>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section class="section" id="missionSection">
+    <h2>2 · Choose a mission</h2>
+    <p>Each mission has <span id="roundLen">5</span> tasks (picked at random – play again for new ones). The ring shows your best score on this level.</p>
+    <div class="missions" id="missions"></div>
+    <div class="tools">
+      <button class="btn" id="cheatBtn">📄 Grammar cheat sheet</button>
+      <button class="btn ghost" id="resetBtn">↺ Reset progress</button>
+    </div>
+  </section>
+
+  <section class="game" id="game" hidden aria-live="polite"></section>
+
+  <section class="section">
+    <h2>Your badges</h2>
+    <p>Collect them all!</p>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <section class="section printMe" id="cheatSection" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+      <h2 id="cheatTitle">Cheat sheet</h2>
+      <button class="btn noPrint" onclick="window.print()">🖨️ Print</button>
+    </div>
+    <div class="cheat" id="cheat"></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIG – HIER alle Inhalte anpassen (Claude: nur diesen Block ersetzen)
+   Aufgabentypen:
+     {type:"gap",    q:"Text mit ___ Lücke", a:["Lösung","Alternative"], hint:"Tipp", explain:"Erklärung"}
+     {type:"choice", q:"Frage", options:["A","B","C"], a:0, hint:"…", explain:"…"}      (a = Index der richtigen Option)
+     {type:"truefalse", q:"Aussage", a:true, hint:"…", explain:"…"}
+     {type:"sort",   q:"Bringe in die richtige Reihenfolge", items:["1.","2.","3."], hint:"…", explain:"…"} (items in RICHTIGER Reihenfolge)
+   Jede Mission hat Aufgaben für die Stufen basis / standard / profi (je mind. so viele wie roundLength).
+   ===================================================================== */
+const CONFIG = {
+  storageKey: "passive-voice-b2c1",
+  subject: "English · B2–C1",
+  title: "The Passive Voice",
+  intro: "From basic tenses to reporting structures and causatives – practise step by step with hints, explanations and badges. Your progress is saved on this device.",
+  teacher: "Marc Noering",
+  roundLength: 5,
+  levels: {
+    basis:    {name:"Warm-up",   text:"Revise the basics (B1+)",       xp:10, icon:"🌱"},
+    standard: {name:"Core",      text:"Typical B2 tasks",              xp:15, icon:"⚡"},
+    profi:    {name:"Challenge", text:"Tricky – C1 level",             xp:20, icon:"🏆"}
+  },
+  missions: [
+    { id:"tenses", icon:"📚", title:"Tenses in the Passive", sub:"present · past · perfect · future · continuous",
+      basis:[
+        {type:"gap", q:"The windows ___ every Friday. (clean)", a:["are cleaned"], hint:"Present simple passive: am/is/are + past participle.", explain:"Routine → present simple: are cleaned."},
+        {type:"gap", q:"This bridge ___ in 1894. (build)", a:["was built"], hint:"A finished date in the past → past simple.", explain:"Past simple passive: was/were + past participle → was built."},
+        {type:"choice", q:"English ___ in many countries around the world.", options:["is spoken","is speaking","speaks"], a:0, hint:"English doesn't do the speaking – people do.", explain:"Passive: is + spoken (past participle of speak)."},
+        {type:"truefalse", q:"“The letter has been sent.” is in the present perfect passive.", a:true, hint:"has/have + been + past participle.", explain:"Correct: has been sent = present perfect passive."},
+        {type:"gap", q:"The results ___ next week. (will / publish)", a:["will be published"], hint:"will + be + past participle.", explain:"Future passive: will be published."},
+        {type:"choice", q:"The thieves ___ by the police yesterday.", options:["were arrested","have been arrested","are arrested"], a:0, hint:"Look at the time expression.", explain:"“yesterday” → past simple passive: were arrested."}
+      ],
+      standard:[
+        {type:"gap", q:"Our car ___ at the moment, so we're taking the bus. (repair)", a:["is being repaired"], hint:"Action in progress now → am/is/are + being + past participle.", explain:"Present continuous passive: is being repaired."},
+        {type:"gap", q:"By the time we arrived, all the tickets ___. (sell)", a:["had been sold"], hint:"Before another past action → past perfect.", explain:"Past perfect passive: had been sold."},
+        {type:"choice", q:"Three new teachers ___ since September.", options:["have been employed","were employed","are employed"], a:0, hint:"“since” connects past and present.", explain:"since + point in time → present perfect: have been employed."},
+        {type:"truefalse", q:"“The house was being painted when we moved in.” describes an action in progress in the past.", a:true, hint:"was/were + being + past participle.", explain:"Correct: past continuous passive."},
+        {type:"gap", q:"A new hospital ___ when I visited the town last year. (build)", a:["was being built"], hint:"An unfinished process at a moment in the past.", explain:"Past continuous passive: was being built."},
+        {type:"choice", q:"Which sentence is correct?", options:["The meeting has been cancelled.","The meeting has cancelled.","The meeting has being cancelled."], a:0, hint:"Perfect passive always needs “been”.", explain:"has + been + cancelled."},
+        {type:"sort", q:"Put the parts in the correct order.", items:["The new law","will have been","passed","by the end of the year."], hint:"Subject first, then will have been + past participle.", explain:"Future perfect passive: will have been passed."}
+      ],
+      profi:[
+        {type:"gap", q:"By 2035, most petrol cars ___ by electric ones. (will / replace)", a:["will have been replaced"], hint:"“By 2035” → completed before a future point.", explain:"Future perfect passive: will have been replaced."},
+        {type:"gap", q:"I had the uneasy feeling that I ___ the whole time. (watch)", a:["was being watched"], hint:"Continuous action in the past, passive.", explain:"Past continuous passive: was being watched."},
+        {type:"gap", q:"The patient ___ to hospital by the time the doctor arrived. (already / take)", a:["had already been taken"], hint:"Past perfect passive – where does “already” go?", explain:"had + already + been + taken."},
+        {type:"truefalse", q:"“The issue had been being discussed for hours.” is a form commonly used in English.", a:false, hint:"Think about perfect continuous passives.", explain:"Perfect continuous passives are grammatically possible but sound very awkward and are avoided. Better: “People had been discussing the issue for hours.”"},
+        {type:"choice", q:"Which verb CANNOT be used in the passive?", options:["happen","discuss","invent"], a:0, hint:"Does the verb take an object?", explain:"“happen” is intransitive (no object) – so no passive: ✘ “It was happened.”"},
+        {type:"gap", q:"Rumours are spreading that the factory ___ next year. (going to / close)", a:["is going to be closed"], hint:"am/is/are going to + be + past participle.", explain:"going-to future passive: is going to be closed."},
+        {type:"sort", q:"Put the parts in the correct order.", items:["Applications","received after the deadline","will not","be considered."], hint:"The participle phrase describes the subject.", explain:"“Applications received after the deadline will not be considered.” – a reduced relative clause + future passive."}
+      ]},
+    { id:"transform", icon:"🔄", title:"Active → Passive", sub:"rewriting sentences · the by-agent",
+      basis:[
+        {type:"gap", q:"Shakespeare wrote Hamlet. → Hamlet ___ by Shakespeare.", a:["was written"], hint:"Same tense as the active: past simple.", explain:"wrote → was written."},
+        {type:"gap", q:"They grow coffee in Brazil. → Coffee ___ in Brazil.", a:["is grown"], hint:"Present simple → is/are + past participle.", explain:"grow → is grown. “They” is vague, so we drop it."},
+        {type:"choice", q:"Someone has stolen my bike. → Passive:", options:["My bike has been stolen.","My bike has stolen.","My bike was been stolen."], a:0, hint:"Keep the tense: present perfect.", explain:"has stolen → has been stolen."},
+        {type:"truefalse", q:"In “The cake was eaten by the children”, “by the children” is the agent.", a:true, hint:"The agent is who does the action.", explain:"Correct: the by-phrase names the doer (agent)."},
+        {type:"choice", q:"People speak French in Quebec. Which passive is best?", options:["French is spoken in Quebec.","French is spoken in Quebec by people.","French was spoken by people in Quebec."], a:0, hint:"Is the agent important here?", explain:"Leave out vague agents like people, someone, they."},
+        {type:"gap", q:"The teacher will check the tests. → The tests ___ by the teacher.", a:["will be checked"], hint:"will + be + past participle.", explain:"will check → will be checked."}
+      ],
+      standard:[
+        {type:"gap", q:"They are building a new stadium. → A new stadium ___.", a:["is being built"], hint:"Present continuous → is/are + being + past participle.", explain:"are building → is being built."},
+        {type:"gap", q:"Nobody told me about the change. → I ___ about the change.", a:["wasn't told","was not told"], hint:"“Nobody” becomes a negative verb.", explain:"Nobody told me → I wasn't told."},
+        {type:"choice", q:"They gave her a prize. Which passive is most natural?", options:["She was given a prize.","A prize was given her.","She was given by them a prize."], a:0, hint:"With two objects, the person usually becomes the subject.", explain:"Verbs like give, send, offer: the person-subject version is most natural."},
+        {type:"truefalse", q:"They had already repaired the roof. → The roof had already been repaired.", a:true, hint:"Check tense and word order.", explain:"Correct: had repaired → had been repaired."},
+        {type:"gap", q:"Did anyone invite Tom? → ___ Tom invited?", a:["Was"], hint:"Past simple passive question: Was/Were + subject + past participle.", explain:"Was Tom invited?"},
+        {type:"choice", q:"You must wear a helmet. → Passive:", options:["A helmet must be worn.","A helmet must worn.","A helmet must been worn."], a:0, hint:"Modal + be + past participle.", explain:"must wear → must be worn."},
+        {type:"sort", q:"Put the words in order to form a passive question.", items:["Has","the email","been sent","yet?"], hint:"Auxiliary – subject – been + past participle.", explain:"Has the email been sent yet?"}
+      ],
+      profi:[
+        {type:"gap", q:"People expect the Prime Minister to resign. → The Prime Minister ___ to resign.", a:["is expected"], hint:"The object becomes the subject + is/are + past participle.", explain:"The Prime Minister is expected to resign."},
+        {type:"gap", q:"They made us wait for hours. → We ___ wait for hours.", a:["were made to"], hint:"In the passive, make needs a “to”-infinitive.", explain:"make sb do sth → be made TO do sth."},
+        {type:"choice", q:"Someone saw him leave the building. → Passive:", options:["He was seen to leave the building.","He was seen leave the building.","He was seen leaving by the building."], a:0, hint:"Like make: the bare infinitive becomes a to-infinitive.", explain:"see sb do → be seen to do (or: be seen doing)."},
+        {type:"gap", q:"They should have told us earlier. → We ___ earlier.", a:["should have been told"], hint:"Modal + have + been + past participle.", explain:"should have told → should have been told."},
+        {type:"truefalse", q:"Everyone laughed at him. → He was laughed at. – This passive is correct.", a:true, hint:"What happens to the preposition?", explain:"Correct: prepositional verbs keep their preposition at the end."},
+        {type:"choice", q:"Somebody will have to look after the dog. → Passive:", options:["The dog will have to be looked after.","The dog will have to be looked.","The dog will be had to look after."], a:0, hint:"Keep “after” and make the infinitive passive.", explain:"to look after → to be looked after."},
+        {type:"gap", q:"Nobody has ever beaten this record. → This record ___ beaten.", a:["has never been"], hint:"Nobody … ever → never.", explain:"This record has never been beaten."}
+      ]},
+    { id:"reporting", icon:"🗞️", title:"Reporting Structures", sub:"It is said that … · He is believed to …",
+      basis:[
+        {type:"choice", q:"People say that the house is haunted. → It ___ that the house is haunted.", options:["is said","says","is saying"], a:0, hint:"It + passive reporting verb + that.", explain:"It is said that …"},
+        {type:"gap", q:"It ___ that the new model will be cheaper. (believe)", a:["is believed"], hint:"It + is + past participle.", explain:"It is believed that …"},
+        {type:"truefalse", q:"“He is said to be very rich.” means “People say that he is very rich.”", a:true, hint:"Subject + is said + to-infinitive.", explain:"Correct – the personal passive construction."},
+        {type:"choice", q:"Everyone knows that smoking is harmful. → Smoking ___ harmful.", options:["is known to be","is known being","knows to be"], a:0, hint:"be known + to-infinitive.", explain:"Smoking is known to be harmful."},
+        {type:"gap", q:"The castle is said ___ 800 years old. (be)", a:["to be"], hint:"After “is said” comes a to-infinitive.", explain:"is said to be."},
+        {type:"choice", q:"Which sentence is typical of a news report?", options:["It is reported that ten people were injured.","It reports that ten people were injured.","It is reporting ten people injured."], a:0, hint:"Journalists often hide the source.", explain:"It is reported that … – impersonal passive, typical of news."}
+      ],
+      standard:[
+        {type:"gap", q:"People believe that the thief escaped through the window. → The thief is believed ___ through the window.", a:["to have escaped"], hint:"The escape happened BEFORE the believing.", explain:"Earlier action → perfect infinitive: to have escaped."},
+        {type:"gap", q:"They say the company is losing money. → The company is said ___ money.", a:["to be losing"], hint:"The action is in progress now.", explain:"Ongoing action → continuous infinitive: to be losing."},
+        {type:"choice", q:"It is thought that the painting was stolen in 1990. → The painting ___ in 1990.", options:["is thought to have been stolen","is thought to be stolen","was thought to steal"], a:0, hint:"Earlier action + passive meaning.", explain:"Perfect passive infinitive: to have been stolen."},
+        {type:"truefalse", q:"“She is reported to have resigned.” means the resignation happened before the reporting.", a:true, hint:"What does “to have + past participle” show?", explain:"Correct: the perfect infinitive shows an earlier action."},
+        {type:"gap", q:"It ___ that the meeting will be postponed. (expect)", a:["is expected"], hint:"It + is + past participle + that.", explain:"It is expected that …"},
+        {type:"choice", q:"There ___ to be over 1,400 species of bats.", options:["are thought","is thought","are thinking"], a:0, hint:"“There” + verb agrees with “species” (plural).", explain:"There are thought to be … – plural agreement."}
+      ],
+      profi:[
+        {type:"gap", q:"Police suspect that the driver was using his phone. → The driver is suspected ___ his phone.", a:["to have been using"], hint:"Earlier AND in progress → perfect continuous infinitive.", explain:"to have been using."},
+        {type:"gap", q:"It was claimed that the minister had lied. → The minister ___ to have lied.", a:["was claimed"], hint:"The reporting verb keeps its past tense.", explain:"The minister was claimed to have lied."},
+        {type:"choice", q:"People assume the documents were destroyed. → The documents ___.", options:["are assumed to have been destroyed","are assumed to be destroyed","assumed to have destroyed"], a:0, hint:"Earlier action + passive.", explain:"Perfect passive infinitive: to have been destroyed."},
+        {type:"truefalse", q:"“It is said him to be guilty.” is a correct impersonal passive.", a:false, hint:"Either “It is said that …” or “He is said to …”.", explain:"Correct: It is said that he is guilty. / He is said to be guilty."},
+        {type:"gap", q:"Two climbers are feared ___ in the storm last night. (die)", a:["to have died"], hint:"The death (possibly) happened before the fearing.", explain:"are feared to have died."},
+        {type:"sort", q:"Put the parts in the correct order.", items:["The ship","is believed","to have sunk","in 1912."], hint:"Subject – reporting verb – perfect infinitive – time.", explain:"The ship is believed to have sunk in 1912."},
+        {type:"choice", q:"Which version sounds most formal and distanced?", options:["It has been alleged that the company evaded taxes.","People say the company didn't pay taxes.","The company didn't pay its taxes, they say."], a:0, hint:"Impersonal passive + formal vocabulary.", explain:"It has been alleged that … – formal and avoids naming a source."}
+      ]},
+    { id:"causative", icon:"✂️", title:"Causative: have / get sth done", sub:"I had my hair cut · get sb to do sth",
+      basis:[
+        {type:"gap", q:"I ___ at the hairdresser's every month. (have / my hair / cut)", a:["have my hair cut"], hint:"have + object + past participle.", explain:"have my hair cut – someone else does it for me."},
+        {type:"choice", q:"Next week we're ___.", options:["having our kitchen painted","painting our kitchen by someone","having painted our kitchen"], a:0, hint:"have + object + past participle.", explain:"having our kitchen painted (by a painter)."},
+        {type:"truefalse", q:"“She had her car repaired.” means she repaired the car herself.", a:false, hint:"Who did the repair?", explain:"Causative: somebody else (a mechanic) repaired it."},
+        {type:"gap", q:"My laptop is broken. I need to get it ___. (fix)", a:["fixed"], hint:"get + object + past participle.", explain:"get it fixed."},
+        {type:"choice", q:"Where can I ___?", options:["get my watch repaired","get repaired my watch","repair get my watch"], a:0, hint:"Word order: get + object + participle.", explain:"get my watch repaired."},
+        {type:"gap", q:"Last week we ___ a new alarm system installed. (have)", a:["had"], hint:"Past simple of have.", explain:"We had a new alarm system installed."}
+      ],
+      standard:[
+        {type:"gap", q:"I ___ my eyes tested tomorrow – I've got an appointment. (have)", a:["am having","'m having"], hint:"A fixed arrangement in the future → present continuous.", explain:"I'm having my eyes tested tomorrow."},
+        {type:"gap", q:"He ___ his phone stolen on the train yesterday. (have)", a:["had","got"], hint:"The causative can also describe bad experiences.", explain:"He had his phone stolen – it happened to him, he didn't arrange it."},
+        {type:"choice", q:"Have you ___ the heating checked yet?", options:["had","have","having"], a:0, hint:"Present perfect: have + past participle of have.", explain:"Have you had the heating checked?"},
+        {type:"truefalse", q:"“I got my passport renewed.” is more informal than “I had my passport renewed.”", a:true, hint:"Compare the register of get and have.", explain:"Correct: get is more informal/spoken."},
+        {type:"gap", q:"You should get that tooth ___ at by a dentist. (look)", a:["looked"], hint:"get + object + past participle (look at).", explain:"get that tooth looked at."},
+        {type:"sort", q:"Put the parts in the correct order.", items:["We","are getting","the roof","repaired","next month."], hint:"Subject – get – object – participle – time.", explain:"We are getting the roof repaired next month."}
+      ],
+      profi:[
+        {type:"gap", q:"The CEO ___ his speech written by a team of advisers. (have – present perfect)", a:["has had"], hint:"has + past participle of have.", explain:"has had his speech written."},
+        {type:"gap", q:"I finally got my boss ___ me a pay rise. (give)", a:["to give"], hint:"get + PERSON + to-infinitive.", explain:"get sb to do sth = persuade sb to do sth."},
+        {type:"truefalse", q:"“I had my assistant book the flights.” (have + person + bare infinitive) is correct.", a:true, hint:"Compare: get sb TO do vs. have sb DO.", explain:"Correct: have sb do sth (no “to”)."},
+        {type:"choice", q:"Which sentence describes something unpleasant that happened TO someone?", options:["They had their house broken into.","They had their house painted.","They got their windows cleaned."], a:0, hint:"Nobody arranges a burglary.", explain:"have sth done can express an experience you didn't want."},
+        {type:"choice", q:"I'll have the report ___ to you by Friday.", options:["sent","send","to send"], a:0, hint:"have + object + past participle.", explain:"I'll have the report sent (by my office)."},
+        {type:"gap", q:"By the time she moved in, she ___ the entire flat redecorated. (have – past perfect)", a:["had had"], hint:"Past perfect of have = had + had.", explain:"She had had the flat redecorated – yes, “had had” is correct!"}
+      ]},
+    { id:"modals", icon:"🧠", title:"Modals, Infinitives & -ing", sub:"must be done · to be done · being done",
+      basis:[
+        {type:"gap", q:"All phones must ___ off during the exam. (switch)", a:["be switched"], hint:"Modal + be + past participle.", explain:"must be switched off."},
+        {type:"choice", q:"This medicine should ___ in a cool place.", options:["be kept","be keep","been kept"], a:0, hint:"Modal + be + past participle.", explain:"should be kept."},
+        {type:"gap", q:"The tickets can ___ online. (buy)", a:["be bought"], hint:"buy – bought – bought.", explain:"can be bought."},
+        {type:"truefalse", q:"“The problem can be solve easily.” is correct.", a:false, hint:"Check the verb form after “be”.", explain:"It needs the past participle: can be solved."},
+        {type:"choice", q:"I want ___ as soon as the results are ready.", options:["to be told","to tell","being tell"], a:0, hint:"Someone will tell me → passive infinitive.", explain:"want + to be + past participle."},
+        {type:"gap", q:"Children under 12 must ___ by an adult. (accompany)", a:["be accompanied"], hint:"Modal + be + past participle.", explain:"must be accompanied."}
+      ],
+      standard:[
+        {type:"gap", q:"The letter should ___ last week, but it wasn't. (send)", a:["have been sent"], hint:"Criticism of the past → modal + have been + past participle.", explain:"should have been sent."},
+        {type:"choice", q:"I hate ___ what to do.", options:["being told","to tell","telling"], a:0, hint:"Someone tells me → passive gerund.", explain:"hate + being + past participle."},
+        {type:"gap", q:"This work needs ___ by Friday. (finish)", a:["to be finished"], hint:"need + passive infinitive.", explain:"needs to be finished."},
+        {type:"truefalse", q:"“The house needs painting.” has a passive meaning.", a:true, hint:"Who will paint – the house?", explain:"Correct: need + -ing = needs to be painted."},
+        {type:"choice", q:"The new rules might ___ next year.", options:["be introduced","been introduced","introduced"], a:0, hint:"Modal + be + past participle.", explain:"might be introduced."},
+        {type:"gap", q:"She hopes ___ for the national team. (select)", a:["to be selected"], hint:"hope + to-infinitive – make it passive.", explain:"hopes to be selected."}
+      ],
+      profi:[
+        {type:"gap", q:"He denies ___ money by the company. (pay)", a:["having been paid","being paid"], hint:"deny + -ing; passive; earlier action.", explain:"deny + having been paid (perfect passive gerund)."},
+        {type:"choice", q:"Hardly a day goes by without some new scandal ___.", options:["being reported","reporting","to report"], a:0, hint:"After a preposition: gerund – passive meaning.", explain:"without + being reported."},
+        {type:"gap", q:"The accident could ___ if the driver had been more careful. (avoid)", a:["have been avoided"], hint:"Unreal past → modal + have been + past participle.", explain:"could have been avoided."},
+        {type:"truefalse", q:"“He was made to apologise.” and “He was made apologise.” are both correct.", a:false, hint:"make in the passive …", explain:"Only “was made TO apologise” is correct."},
+        {type:"choice", q:"I clearly remember ___ to the zoo as a small child.", options:["being taken","to be taken","taking"], a:0, hint:"remember + -ing = memory of the past; someone took me.", explain:"remember being taken (passive gerund)."},
+        {type:"gap", q:"Nobody likes ___ in public. (criticise)", a:["being criticised","being criticized"], hint:"like + passive gerund.", explain:"being criticised."},
+        {type:"sort", q:"Put the parts in the correct order.", items:["The results","ought to","have been","checked","more carefully."], hint:"Modal – have been – participle.", explain:"The results ought to have been checked more carefully."}
+      ]}
+  ],
+  cheatsheet: [
+    {title:"Form: be (in the right tense) + past participle", rows:[
+      ["Present simple","The car is repaired."],["Present continuous","The car is being repaired."],
+      ["Past simple","The car was repaired."],["Past continuous","The car was being repaired."],
+      ["Present perfect","The car has been repaired."],["Past perfect","The car had been repaired."],
+      ["Future (will)","The car will be repaired."],["Future perfect","The car will have been repaired."],
+      ["going to","The car is going to be repaired."],["Modal","The car must / can / should be repaired."],
+      ["Modal perfect","The car should have been repaired."]]},
+    {title:"Infinitives & gerunds", rows:[
+      ["to be done","I want to be told."],["to have been done","He is thought to have been bribed."],
+      ["being done","I hate being interrupted."],["having been done","She denies having been paid."]]},
+    {title:"Reporting structures (say, believe, think, expect, report, allege …)", rows:[
+      ["It is said that …","It is said that he is rich."],["He is said to + infinitive","He is said to be rich."],
+      ["… to be + -ing (now, ongoing)","He is said to be living in Rome."],
+      ["… to have + past participle (earlier)","He is said to have left."],
+      ["There is/are thought to be …","There are thought to be 1,400 species."]]},
+    {title:"Causative", rows:[
+      ["have / get + object + past participle","I had my hair cut. · I got my phone fixed."],
+      ["have + person + infinitive","I had the mechanic check the brakes."],
+      ["get + person + to-infinitive","I got my sister to help me."],
+      ["Bad experience","He had his wallet stolen."]]},
+    {title:"When do we use the passive?", rows:[
+      ["Agent unknown / unimportant","My bike has been stolen."],
+      ["Focus on the action or result","The vaccine was approved in 2021."],
+      ["Formal & academic style","The samples were analysed."],
+      ["Distance / avoiding blame","Mistakes were made."],
+      ["by + agent only if important","Guernica was painted by Picasso."]]}
+  ],
+  wrongMsgs: ["Close – have a look at the hint!","Almost! Give it another go.","No problem – mistakes help you learn.","Not quite. You can do it!","Not yet – read the sentence again carefully."],
+  rightMsgs: ["Correct! 🎉","Great job! 💪","Spot on! ✅","Well done! ⭐","Nailed it! 🎯"],
+  levelNames: ["Newcomer","Explorer","Apprentice","Skilled","Expert","Master","Legend"]
+};
+/* ===================== Ende CONFIG – ab hier Technik ===================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().trim().replace(/\s+/g,' ').replace(/[’‘]/g,"'").replace(/[.!?]$/,'').replace(/(\d)\s+(?=\d{3}\b)/g,'$1').replace(/,/g,'.');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const BADGES=[
+  {id:"first",e:"🌱",n:"First hit",d:"First correct answer"},
+  {id:"streak5",e:"🔥",n:"On fire",d:"5 correct in a row"},
+  {id:"streak10",e:"🚀",n:"Unstoppable",d:"10 correct in a row"},
+  {id:"perfect",e:"💎",n:"Flawless",d:"A mission without mistakes"},
+  {id:"allBasis",e:"🧩",n:"Solid basics",d:"All missions on Warm-up"},
+  {id:"profi",e:"🏆",n:"Challenger",d:"A Challenge mission passed"},
+  {id:"xp500",e:"⭐",n:"500 XP",d:"500 experience points"},
+  {id:"master",e:"👑",n:"Masterpiece",d:"All missions on all levels"}
+];
+const fresh={xp:0,level:"basis",done:{},badges:{},bestStreak:0};
+let state;try{state={...fresh,...JSON.parse(localStorage.getItem(CONFIG.storageKey)||"{}")}}catch(e){state={...fresh}}
+let streak=0, run=null;
+function save(){try{localStorage.setItem(CONFIG.storageKey,JSON.stringify(state))}catch(e){}updateHud()}
+
+function lvlInfo(xp){const per=100;const l=Math.floor(xp/per)+1;return{l,pct:(xp%per)/per*100,name:CONFIG.levelNames[Math.min(l-1,CONFIG.levelNames.length-1)]}}
+function updateHud(){
+  const i=lvlInfo(state.xp);$("#lvl").textContent=i.l;$("#lvlBar").style.width=i.pct+"%";
+  $("#lvl").parentElement.title="Level "+i.l+" · "+i.name;
+  $("#xp").textContent=state.xp;$("#streak").textContent=streak;
+  $("#badgeCount").textContent=Object.keys(state.badges).length;renderBadges();
+}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
+function confetti(n=60){const c=["#1f4e9c","#c8102e","#14855a","#f5b301","#e8457a","#2f8bff"];for(let i=0;i<n;i++){const d=document.createElement("i");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=pick(c);d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}}
+function award(id){if(state.badges[id])return;state.badges[id]=Date.now();const b=BADGES.find(x=>x.id===id);toast("New badge: "+b.e+" "+b.n);confetti(40);save()}
+
+function renderStart(){
+  document.title=CONFIG.title+" · Practice";
+  $("#brand").innerHTML=esc(CONFIG.title)+"<small>"+esc(CONFIG.subject)+"</small>";
+  $("#eyebrow").textContent=CONFIG.subject;$("#title").textContent=CONFIG.title;$("#intro").textContent=CONFIG.intro;
+  $("#roundLen").textContent=CONFIG.roundLength;
+  $("#footer").textContent=CONFIG.teacher+" · "+CONFIG.subject;
+  $("#levels").innerHTML=Object.entries(CONFIG.levels).map(([k,v])=>`<button class="level ${state.level===k?'active':''}" data-l="${k}"><b>${v.icon} ${esc(v.name)}</b><span>${esc(v.text)} · +${v.xp} XP</span></button>`).join("");
+  document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{state.level=b.dataset.l;save();renderStart()});
+  $("#missions").innerHTML=CONFIG.missions.map(m=>{const p=state.done[m.id+"-"+state.level]||0;return `<button class="mission" data-m="${m.id}"><span class="mIcon">${m.icon}</span><span><b>${esc(m.title)}</b><small>${esc(m.sub||"")}</small></span><span class="ring" style="--p:${p}" data-t="${p}%"></span></button>`}).join("");
+  document.querySelectorAll(".mission").forEach(b=>b.onclick=()=>startMission(b.dataset.m));
+  $("#cheatTitle").textContent="Cheat sheet · "+CONFIG.title;
+  $("#cheat").innerHTML=CONFIG.cheatsheet.map(s=>`<h3>${esc(s.title)}</h3><table>${s.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("");
+  updateHud();
+}
+function renderBadges(){$("#badges").innerHTML=BADGES.map(b=>`<div class="badge ${state.badges[b.id]?'':'locked'}"><div class="e">${b.e}</div><b>${b.n}</b><small>${b.d}</small></div>`).join("")}
+
+function startMission(id){
+  const m=CONFIG.missions.find(x=>x.id===id);const pool=m[state.level]||[];
+  run={m,qs:shuffle(pool).slice(0,CONFIG.roundLength),i:0,results:[],tries:0,hint:false};
+  $("#game").hidden=false;showQ();$("#game").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function header(){const lv=CONFIG.levels[state.level];return `<div class="gameHead"><div><div class="meta">${run.m.icon} ${esc(lv.name)} · Task ${run.i+1} of ${run.qs.length}</div><h2>${esc(run.m.title)}</h2></div><button class="btn ghost" id="quit">✕ Quit</button></div><div class="dots">${run.qs.map((_,k)=>`<i class="${k<run.i?(run.results[k]?'ok':'bad'):k===run.i?'now':''}"></i>`).join("")}</div>`}
+const TYPE={gap:"Fill the gap",choice:"Choose",truefalse:"True or false?",sort:"Put in order"};
+function showQ(){
+  const q=run.qs[run.i];run.tries=0;run.hint=false;run.sel=null;
+  let body="";
+  if(q.type==="gap"){const parts=esc(q.q).split("___");body=`<div class="prompt">${parts[0]}<input class="blank" id="ans" autocomplete="off" aria-label="Answer">${parts[1]||""}</div>`}
+  else if(q.type==="choice"){run.order=shuffle(q.options.map((o,k)=>k));body=`<div class="prompt">${esc(q.q)}</div><div class="choices">${run.order.map(k=>`<button class="choice" data-k="${k}">${esc(q.options[k])}</button>`).join("")}</div>`}
+  else if(q.type==="truefalse"){body=`<div class="prompt">${esc(q.q)}</div><div class="choices"><button class="choice" data-k="1">✔ True</button><button class="choice" data-k="0">✘ False</button></div>`}
+  else if(q.type==="sort"){run.cur=shuffle(q.items);if(run.cur.join()===q.items.join())run.cur.reverse();body=`<div class="prompt">${esc(q.q)}</div><div class="sortList" id="sortList"></div>`}
+  $("#game").innerHTML=header()+`<div class="promptCard"><span class="typeTag">${TYPE[q.type]}</span>${body}</div><div class="feedback" id="fb"></div><div class="actions"><button class="btn" id="hintBtn">💡 Hint</button><button class="btn primary" id="check">Check</button></div>`;
+  $("#quit").onclick=()=>{$("#game").hidden=true;renderStart()};
+  $("#hintBtn").onclick=()=>{run.hint=true;fb("info","💡 "+esc(q.hint||"Read the task again carefully."))};
+  $("#check").onclick=check;
+  if(q.type==="gap"){const a=$("#ans");a.focus();a.onkeydown=e=>{if(e.key==="Enter")check()}}
+  if(q.type==="choice"||q.type==="truefalse")document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");run.sel=+b.dataset.k});
+  if(q.type==="sort")drawSort();
+}
+function drawSort(){$("#sortList").innerHTML=run.cur.map((t,k)=>`<div class="sortItem"><b>${k+1}.</b><span>${esc(t)}</span><button data-k="${k}" data-d="-1" aria-label="move up">▲</button><button data-k="${k}" data-d="1" aria-label="move down">▼</button></div>`).join("");
+  document.querySelectorAll(".sortItem button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=k+ +b.dataset.d;if(j<0||j>=run.cur.length)return;[run.cur[k],run.cur[j]]=[run.cur[j],run.cur[k]];drawSort()})}
+function fb(cls,html){const el=$("#fb");el.className="feedback "+cls;el.innerHTML=html}
+function isRight(q){
+  if(q.type==="gap"){const v=norm($("#ans").value);if(!v)return null;return q.a.some(x=>norm(x)===v)}
+  if(q.type==="choice"){if(run.sel===null)return null;return run.sel===q.a}
+  if(q.type==="truefalse"){if(run.sel===null)return null;return (run.sel===1)===q.a}
+  if(q.type==="sort")return run.cur.join("|")===q.items.join("|");
+}
+function solution(q){return q.type==="gap"?q.a[0]:q.type==="choice"?q.options[q.a]:q.type==="truefalse"?(q.a?"True":"False"):q.items.join(" → ")}
+function check(){
+  const q=run.qs[run.i];const r=isRight(q);
+  if(r===null){fb("info","Please type or choose an answer first.");return}
+  run.tries++;
+  if(r){
+    streak++;state.bestStreak=Math.max(state.bestStreak,streak);
+    let gain=CONFIG.levels[state.level].xp;if(run.tries>1||run.hint)gain=Math.round(gain/2);if(streak>=3)gain+=5;
+    state.xp+=gain;run.results[run.i]=run.tries===1;
+    fb("ok",pick(CONFIG.rightMsgs)+` <span style="float:right">+${gain} XP${streak>=3?" · 🔥 Streak!":""}</span><small>${esc(q.explain||"")}</small>`);
+    award("first");if(streak>=5)award("streak5");if(streak>=10)award("streak10");if(state.xp>=500)award("xp500");
+    $("#xp").parentElement.classList.remove("pop");void $("#xp").offsetWidth;$("#xp").parentElement.classList.add("pop");
+    save();next();
+  }else{
+    streak=0;updateHud();
+    if(run.tries<2){fb("bad",esc(pick(CONFIG.wrongMsgs))+`<small>💡 ${esc(q.hint||"")}</small>`);
+      if(q.type==="choice"||q.type==="truefalse"){document.querySelectorAll(".choice.sel").forEach(b=>{b.classList.add("wrong");b.classList.remove("sel")});run.sel=null}}
+    else{run.results[run.i]=false;fb("bad",`The answer is: <b>${esc(solution(q))}</b><small>${esc(q.explain||"")}</small>`);
+      if(q.type==="choice"||q.type==="truefalse")document.querySelectorAll(".choice").forEach(b=>{const k=+b.dataset.k;if(q.type==="choice"?k===q.a:(k===1)===q.a)b.classList.add("right")});
+      next()}
+  }
+}
+function next(){const b=$("#check");b.textContent=run.i+1<run.qs.length?"Next →":"Results";$("#hintBtn").hidden=true;
+  b.onclick=()=>{run.i++;run.i<run.qs.length?showQ():finish()};b.focus()}
+function finish(){
+  const ok=run.results.filter(Boolean).length,n=run.qs.length,pct=Math.round(ok/n*100);
+  const key=run.m.id+"-"+state.level;state.done[key]=Math.max(state.done[key]||0,pct);
+  if(pct===100)award("perfect");if(state.level==="profi"&&pct>=60)award("profi");
+  if(CONFIG.missions.every(m=>(state.done[m.id+"-basis"]||0)>=60))award("allBasis");
+  if(CONFIG.missions.every(m=>Object.keys(CONFIG.levels).every(l=>(state.done[m.id+"-"+l]||0)>=60)))award("master");
+  save();const stars=pct>=90?3:pct>=60?2:pct>=30?1:0;if(stars>=2)confetti();
+  const msg=stars===3?"Outstanding!":stars===2?"Well done!":stars===1?"A good start – practise again!":"Don’t give up – check the cheat sheet and try again.";
+  $("#game").innerHTML=`<div class="result"><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><h2>${msg}</h2><p>${ok} of ${n} correct at the first attempt · Level ${lvlInfo(state.xp).l} (${esc(lvlInfo(state.xp).name)})</p><div class="actions"><button class="btn primary" id="again">↻ Play again</button><button class="btn" id="back">Other mission</button></div></div>`;
+  $("#again").onclick=()=>startMission(run.m.id);$("#back").onclick=()=>{$("#game").hidden=true;renderStart();$("#missionSection").scrollIntoView({behavior:"smooth"})};
+}
+$("#cheatBtn").onclick=()=>{const s=$("#cheatSection");s.hidden=!s.hidden;if(!s.hidden)s.scrollIntoView({behavior:"smooth"})};
+$("#resetBtn").onclick=()=>{if(confirm("Really delete all your progress?")){state={...fresh};streak=0;save();renderStart()}};
+renderStart();
+</script>
+</body>
+</html>
