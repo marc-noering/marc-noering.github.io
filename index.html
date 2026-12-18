@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Herrn Noerings Lerngalaxie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Special+Elite&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500;9..144,600;9..144,700,100&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: edel, ruhig, aber einladend – ein Lehrerzimmer mit Humor
@@ -277,56 +278,121 @@ footer p{border-top:0!important;font-weight:700;background:rgba(15,29,51,.55);-w
 .card .pair{position:relative;z-index:2;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:7px 13px;min-height:36px;border-radius:999px;background:rgba(216,173,116,.16);border:1px dashed rgba(166,120,60,.55);color:light-dark(#8a5a1c,#f1d9b0);text-decoration:none;font-weight:800;font-size:13.5px;cursor:pointer}
 .card .pair:hover{background:rgba(216,173,116,.3)}
 .card .pair:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+
+/* ===================== AGENTEN-STIL (überschreibt das Weltall-Design) =====================
+   Schwarz + Gold + ein Hauch Rot · Radar statt Planet · Akten statt Kacheln */
+:root{--navy:#0b0b0c;--navy2:#17161a;--bronze:#c9a54a;--bronze2:#d9b860;--bronze3:#efdca2;--red:#c0161e;
+  --bg:#0b0b0c;--card:#141416;--ink:#f2ede0;--mut:#a9a395;--line:#2a2820;--chip:#1f1e1b}
+html,body{background:#0b0b0c}
+header{background:radial-gradient(520px 340px at 78% 36%,rgba(201,165,74,.16),transparent 70%),linear-gradient(180deg,#141318,#0b0b0c 80%)}
+header::after{background:linear-gradient(rgba(11,11,12,0),#0b0b0c)}
+.nebula,.shoot,.rocket,.astro,.sat{display:none!important}
+.sky i{background:#efdca2;opacity:.35}
+.sky .spot{position:absolute;bottom:0;width:260px;height:150%;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(255,243,196,.16),rgba(255,243,196,0) 80%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);filter:blur(2px)}
+.sky .sp1{left:8%;animation:spot 11s ease-in-out infinite alternate}
+.sky .sp2{right:30%;animation:spot 14s ease-in-out infinite alternate-reverse}
+@keyframes spot{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
+.sky .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+.sky .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px;opacity:.95}
+.ufo .rotor{transform-origin:48px 11px;animation:rotor .25s linear infinite}
+@keyframes rotor{50%{transform:scaleX(.15)}}
+.kicker{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 14px;font:15px "Special Elite","Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze3)}
+.stamp{display:inline-block;color:var(--red);border:2.5px solid var(--red);border-radius:4px;padding:3px 10px;transform:rotate(-4deg);letter-spacing:.16em;font-weight:700;background:rgba(192,22,30,.06);box-shadow:inset 0 0 0 1px rgba(192,22,30,.35)}
+h1{font:700 clamp(40px,6.4vw,74px)/1.02 "Playfair Display",Georgia,serif;font-variation-settings:normal;letter-spacing:.005em}
+h1 em{font-style:italic;background:linear-gradient(100deg,#9c7a2a 0%,#d9b860 30%,#fff2c4 45%,#d9b860 60%,#9c7a2a 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text}
+.sub{color:#cfc8b8}
+.search input{border-color:rgba(201,165,74,.5);background:rgba(255,255,255,.04);border-radius:6px;font-family:"Special Elite","Courier New",monospace}
+.academy-cta{background:#141416;color:var(--bronze3);border:1px solid var(--bronze);border-radius:6px;box-shadow:none;font-family:"Special Elite","Courier New",monospace;letter-spacing:.02em}
+.academy-cta small{color:#a9a395}
+.academy-cta:hover{background:#1d1c1f}
+.sound button{background:rgba(11,11,12,.7);border-color:rgba(201,165,74,.45);border-radius:6px}
+.sound button[aria-pressed=true]{background:var(--bronze);color:#0b0b0c}
+.world .sweep{transform-origin:200px 200px;animation:spin 4.5s linear infinite}
+.world .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+.orb:nth-of-type(2) .ping{animation-delay:.6s}.orb:nth-of-type(3) .ping{animation-delay:1.2s}.orb:nth-of-type(4) .ping{animation-delay:1.8s}
+@keyframes ping{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.orb:hover circle:not(.ping){fill:#2a2512;stroke:#fff2c4}
+.world .cross{animation:cross 7s ease-in-out infinite}
+@keyframes cross{0%,100%{transform:translate(0,0)}30%{transform:translate(-70px,40px)}60%{transform:translate(-20px,110px)}}
+.tabs{background:#121214;border-color:#2e2b22;border-radius:8px;box-shadow:0 18px 40px -16px rgba(0,0,0,.8)}
+.tabs button{border-radius:5px;color:#b9b2a2}
+.tabs button:hover{background:#1e1d1a;color:#f2ede0}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,#2a2512,#191714);color:var(--bronze3);box-shadow:inset 0 0 0 1.5px var(--bronze)}
+.tabs .n{background:#24221d;color:#b9b2a2;border-radius:4px}
+.tabs button[aria-selected=true] .n{background:var(--bronze);color:#0b0b0c}
+.cosmos{background:linear-gradient(180deg,#0b0b0c 0,#0e0e10 100%)}
+.cosmos::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,165,74,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,165,74,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.cosmos .pl,.cosmos .ground,.cosmos i{display:none!important}
+.cosmos .neb{filter:saturate(.25) brightness(.8)}
+footer{padding-bottom:40px!important;color:#a9a395!important}
+footer p{background:transparent!important}
+.intro{color:#cfc8b8;font-family:"Special Elite","Courier New",monospace;letter-spacing:.02em}
+.intro::before{background:none;content:"▸";color:var(--red);font-size:20px;line-height:22px;text-align:center}
+.card{background:linear-gradient(180deg,#18171a,#121214);border-radius:6px;border:1px solid #2e2b22;box-shadow:0 18px 40px -18px rgba(0,0,0,.85)}
+.card::before{content:"VERTRAULICH";position:absolute;top:10px;right:10px;font:11px "Special Elite","Courier New",monospace;letter-spacing:.18em;color:var(--red);opacity:.55;transform:rotate(8deg);border:1.5px solid currentColor;border-radius:3px;padding:1px 6px;pointer-events:none}
+.card:hover{border-color:var(--bronze);box-shadow:0 0 0 1px rgba(201,165,74,.5),0 0 30px -8px rgba(201,165,74,.35),0 26px 44px -20px rgba(0,0,0,.8)}
+.card h3{font:700 21px/1.2 "Playfair Display",Georgia,serif;font-variation-settings:normal;color:#f6f0e0;padding-right:52px}
+.card .sec{color:var(--bronze);font-family:"Special Elite","Courier New",monospace;letter-spacing:.06em;text-transform:uppercase}
+.ico{background:#0b0b0c!important;box-shadow:0 0 0 2px #141416,0 0 0 3.5px var(--bronze);}
+.ico::before,.ico::after{content:"+";color:var(--red);font-weight:700}
+.tags span{background:#1f1e1b;color:#bdb6a6;border-radius:3px;font-family:"Special Elite","Courier New",monospace;font-weight:400;letter-spacing:.01em}
+.tags span.ki{background:#16241d;color:#9fd8b8}
+.go{background:transparent;color:var(--bronze3);border:1px solid var(--bronze);border-radius:4px;font-family:"Special Elite","Courier New",monospace;font-weight:400;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+:root .go{box-shadow:none}
+.card:hover .go{background:var(--bronze);color:#0b0b0c}
+.card:hover .go::after{color:#0b0b0c}
+.card .pair{border-radius:4px;color:var(--bronze3)}
+#warp{background:radial-gradient(circle at var(--wx,50%) var(--wy,50%),#1d1b14,#050505 70%)}
+#warp .big{background:radial-gradient(circle at 50% 50%,#141416 55%,#c9a54a 56%,#c9a54a 60%,#141416 61%);box-shadow:0 0 0 2px #c9a54a,0 0 60px 6px rgba(201,165,74,.35)}
+#warp .lab{font-family:"Special Elite","Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
+#warp .ttl{font:700 clamp(28px,5vw,46px)/1.1 "Playfair Display",Georgia,serif}
+@media(prefers-reduced-motion:reduce){.sky .spot,.world .sweep,.world .ping,.world .cross,.ufo .rotor{animation:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="sky" id="sky"><div class="nebula"></div><span class="shoot" style="top:8%;left:70%"></span><span class="shoot s2" style="top:4%;left:45%"></span><span class="shoot s3" style="top:20%;left:95%"></span><span class="rocket">🚀</span><span class="astro">🧑‍🚀</span><span class="sat">🛰️</span>
+  <div class="sky" id="sky"><div class="spot sp1"></div><div class="spot sp2"></div><div class="scan"></div>
     <div class="ufo" id="ufo" title="Nicht anklicken!"><svg viewBox="0 0 96 70">
-      <defs><linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f6"/><stop offset=".55" stop-color="#a9b4c4"/><stop offset="1" stop-color="#5f6b7d"/></linearGradient>
-      <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff7d4"/><stop offset="1" stop-color="#bff7d4" stop-opacity="0"/></linearGradient></defs>
-      <path class="beam" d="M38 30h20l18 40H20z" fill="url(#bm)"/>
-      <path d="M30 22a18 16 0 0 1 36 0z" fill="#9fe7ff" fill-opacity=".45" stroke="#d9f6ff" stroke-width="1.5"/>
-      <g><circle cx="48" cy="16" r="7" fill="#7bd88f"/><ellipse cx="45.3" cy="16" rx="2" ry="2.8" fill="#14223a"/><ellipse cx="50.7" cy="16" rx="2" ry="2.8" fill="#14223a"/><path d="M45 9l-2-5M51 9l2-5" stroke="#7bd88f" stroke-width="1.5" stroke-linecap="round"/><circle cx="43" cy="4" r="1.6" fill="#ffe27a"/><circle cx="53" cy="4" r="1.6" fill="#ffe27a"/></g>
-      <ellipse cx="48" cy="26" rx="44" ry="11" fill="url(#hull)"/><ellipse cx="48" cy="23" rx="30" ry="4" fill="#fff" fill-opacity=".35"/>
-      <circle class="lt" cx="16" cy="28" r="2.6" fill="#ffd36b"/><circle class="lt" cx="32" cy="32" r="2.6" fill="#ff8fa3"/><circle class="lt" cx="48" cy="33.5" r="2.6" fill="#8fd3ff"/><circle class="lt" cx="64" cy="32" r="2.6" fill="#ffd36b"/><circle class="lt" cx="80" cy="28" r="2.6" fill="#ff8fa3"/>
-    </svg></div></div>
-  <div class="sound"><button type="button" id="bgm" aria-pressed="false"><span class="eq"><b></b><b></b><b></b></span>Sphärenklang</button><button type="button" id="sfx" aria-pressed="true">🔔 Effekte</button></div>
+      <g class="rotor"><rect x="6" y="10" width="84" height="3" rx="1.5" fill="#c9a54a"/></g>
+      <rect x="46" y="12" width="4" height="8" fill="#1a1a1d"/>
+      <path d="M22 22h40c10 0 18 8 18 16v4H30c-6 0-10-4-10-10z" fill="#18181b" stroke="#c9a54a" stroke-width="1.4"/>
+      <path d="M58 25h10c5 0 9 4 10 9H58z" fill="#3a6f8f" opacity=".85"/>
+      <path d="M22 30L2 26v8l20 2z" fill="#18181b" stroke="#c9a54a" stroke-width="1.2"/>
+      <path d="M30 48h44M38 42v6M66 42v6" stroke="#c9a54a" stroke-width="2" stroke-linecap="round"/>
+      <circle class="lt" cx="4" cy="30" r="2" fill="#e0242b"/>
+      <path class="beam" d="M60 44h12l22 26H40z" fill="url(#bm)"/>
+      <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>
+    </svg></div>
+    <svg class="skyline" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V84h40V60h26v24h30V40h18v-14h8v14h18v80zM150 120V70h34V52h22v18h40v50zM260 120V30h12V12h6v18h12v90zM320 120V64h50v56zM380 120V48h28V30h30v18h20v72zM500 120V74h60v46zM580 120V22h10V6h4v16h10v98zM640 120V58h44V44h24v76zM760 120V80h50v40zM830 120V36h36v84zM890 120V60h22V48h22v12h26v60zM990 120V18h8V4h3v14h9v102zM1040 120V66h58v54zM1120 120V44h30V30h26v90zM1200 120V76h44v44zM1260 120V50h20V36h20v84zM1320 120V70h50v50zM1390 120V54h50v66z" fill="#050506"/><g fill="#c9a54a" opacity=".55"><rect x="104" y="60" width="3" height="4"/><rect x="186" y="80" width="3" height="4"/><rect x="392" y="62" width="3" height="4"/><rect x="420" y="90" width="3" height="4"/><rect x="584" y="40" width="3" height="4"/><rect x="652" y="70" width="3" height="4"/><rect x="842" y="50" width="3" height="4"/><rect x="852" y="80" width="3" height="4"/><rect x="994" y="30" width="3" height="4"/><rect x="1130" y="60" width="3" height="4"/><rect x="1270" y="66" width="3" height="4"/></g></svg></div>
+  <div class="sound"><button type="button" id="bgm" aria-pressed="false"><span class="eq"><b></b><b></b><b></b></span>Klang</button><button type="button" id="sfx" aria-pressed="true">🔔 Effekte</button></div>
   <div class="wrap hero">
     <div>
+      <div class="kicker"><span class="stamp">Streng geheim</span><span>Einsatzzentrale · Agent N.</span></div>
       <h1>Herrn Noerings <em>Lerngalaxie</em></h1>
-      <p class="sub">Englisch und Katholische Religion – Escape Rooms, Übungsseiten und kleine Werkzeuge für den Unterricht. Einfach antippen und loslegen.</p>
-      <label class="search"><input type="search" id="q" placeholder="Suchen, z. B. Passive Voice" aria-label="Suchen" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><button type="button" class="q-clear" id="qClear" aria-label="Suche löschen" hidden>✕</button></label>
+      <p class="sub">Einsatzzentrale für Englisch und Katholische Religion. Escape Rooms, Übungsseiten und Werkzeuge liegen bereit – wählen Sie Ihre Mission.</p>
+      <label class="search"><input type="search" id="q" placeholder="Akte suchen …" aria-label="Suchen" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><button type="button" class="q-clear" id="qClear" aria-label="Suche löschen" hidden>✕</button></label>
       <div class="q-status" id="qStatus" aria-live="polite" hidden><button type="button" class="q-jump" id="qJump"></button></div>
       <div><a class="academy-cta" href="/academy/"><span aria-hidden="true">🚀</span><span>Hier geht’s zur Lerngalaxie Academy <small>(für Lernende)</small></span><span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="world">
       <svg viewBox="0 0 400 400" id="world"><g class="float">
         <defs>
-          <radialGradient id="pl" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#f6dfb6"/><stop offset=".45" stop-color="#c9955a"/><stop offset="1" stop-color="#6e4a26"/></radialGradient>
-          <radialGradient id="gl" r=".5"><stop offset="0" stop-color="#d8ad74" stop-opacity=".45"/><stop offset="1" stop-color="#d8ad74" stop-opacity="0"/></radialGradient>
-          <clipPath id="pc"><circle cx="200" cy="200" r="78"/></clipPath>
-          <linearGradient id="ring" x1="0" x2="1"><stop offset="0" stop-color="#f1d9b0"/><stop offset="1" stop-color="#9c6d3c"/></linearGradient>
+          <radialGradient id="rg" r=".5"><stop offset="0" stop-color="#1c1a12"/><stop offset=".85" stop-color="#0b0b0c"/><stop offset="1" stop-color="#050505"/></radialGradient>
+          <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a54a" stop-opacity="0"/><stop offset="1" stop-color="#c9a54a" stop-opacity=".55"/></linearGradient>
+          <clipPath id="rc"><circle cx="200" cy="200" r="160"/></clipPath>
         </defs>
-        <g fill="#f1d9b0"><circle class="twinkle" cx="40" cy="60" r="2.4"/><circle class="twinkle" cx="350" cy="40" r="2"/><circle class="twinkle" cx="370" cy="300" r="2.6"/><circle class="twinkle" cx="60" cy="330" r="2"/><path class="twinkle" d="M330 120l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="twinkle" d="M70 180l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z"/></g>
-        <g class="peek"><g transform="translate(150 150)"><circle r="15" fill="#7bd88f"/><ellipse cx="-5.5" cy="-1" rx="4" ry="5.5" fill="#14223a"/><ellipse cx="5.5" cy="-1" rx="4" ry="5.5" fill="#14223a"/><circle cx="-4.3" cy="-3" r="1.4" fill="#fff"/><circle cx="6.7" cy="-3" r="1.4" fill="#fff"/><path d="M-4 7q4 4 8 0" stroke="#14223a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-6-13l-4-9M6-13l4-9" stroke="#7bd88f" stroke-width="2.4" stroke-linecap="round"/><circle cx="-10" cy="-23" r="2.6" fill="#ffe27a"/><circle cx="10" cy="-23" r="2.6" fill="#ffe27a"/><g class="hand"><rect x="-26" y="-6" width="6" height="16" rx="3" fill="#7bd88f"/><circle cx="-23" cy="-8" r="4.5" fill="#7bd88f"/></g></g></g>
-        <circle class="halo" cx="200" cy="200" r="150" fill="url(#gl)"/>
-        <circle cx="200" cy="200" r="168" fill="none" stroke="#d8ad74" stroke-opacity=".3" stroke-dasharray="2 7" stroke-linecap="round" stroke-width="2" class="ringdash"/>
-        <circle cx="200" cy="200" r="122" fill="none" stroke="#d8ad74" stroke-opacity=".35" stroke-width="1.2"/>
-        <circle cx="200" cy="200" r="78" fill="url(#pl)"/>
-        <g clip-path="url(#pc)"><g class="bands" fill="none" stroke="#fff" stroke-linecap="round"><path d="M100 172c40-14 80 10 120-2s40-8 80 2s40 10 80-2s40-8 80 2" stroke-opacity=".2" stroke-width="6"/><path d="M100 214c40 10 80-10 120 0s40 8 80-2s40-10 80 2s40 8 80-2" stroke-opacity=".16" stroke-width="5"/><path d="M100 246c40-8 80 8 120 0s40-6 80 2s40 6 80-2s40-6 80 2" stroke-opacity=".1" stroke-width="7"/><circle cx="160" cy="230" r="7" fill="#6e4a26" fill-opacity=".25" stroke="none"/><circle cx="320" cy="190" r="9" fill="#6e4a26" fill-opacity=".22" stroke="none"/><circle cx="240" cy="160" r="5" fill="#6e4a26" fill-opacity=".25" stroke="none"/></g></g>
-        <ellipse cx="200" cy="206" rx="118" ry="26" fill="none" stroke="url(#ring)" stroke-width="5" transform="rotate(-14 200 206)" stroke-dasharray="230 140" stroke-dashoffset="-40"/>
-        <ellipse cx="176" cy="168" rx="20" ry="12" fill="#fff" opacity=".28" transform="rotate(-30 176 168)"/>
-        <g class="moon"><circle cx="200" cy="96" r="9" fill="#e9eef7"/><circle cx="197" cy="94" r="2.2" fill="#c3ccdb"/><circle cx="203" cy="99" r="1.5" fill="#c3ccdb"/></g>
-        <g class="orbit">
-          <a class="orb" href="#escape" aria-label="Escape Rooms"><title>Escape Rooms</title><g transform="translate(322 200)"><g class="up"><circle r="25" fill="#ffe3e0"/><text y="9" text-anchor="middle" font-size="25">🔐</text></g></g></a>
-          <a class="orb" href="#grammatik" aria-label="Grammatikübungen"><title>Grammatikübungen</title><g transform="translate(114 114)"><g class="up"><circle r="25" fill="#dcebff"/><text y="9" text-anchor="middle" font-size="25">📚</text></g></g></a>
-          <a class="orb" href="/randomizer/" aria-label="Freiwilligen-Automat"><title>Freiwilligen-Automat</title><g transform="translate(150 312)"><g class="up"><circle r="22" fill="#fff2c9"/><text y="8" text-anchor="middle" font-size="22">🎰</text></g></g></a>
-        </g>
-        <g class="orbit b">
-          <a class="orb" href="#meine" aria-label="Meine Seiten"><title>Meine Seiten</title><g transform="translate(330 98)"><g class="up"><circle r="21" fill="#dff5e8"/><text y="8" text-anchor="middle" font-size="21">⭐</text></g></g></a>
-          <a class="orb" href="#religion" aria-label="Religion"><title>Religion</title><g transform="translate(42 232)"><g class="up"><circle r="21" fill="#ece4ff"/><text y="8" text-anchor="middle" font-size="21">✝️</text></g></g></a>
-        </g>
+        <circle cx="200" cy="200" r="178" fill="none" stroke="#c9a54a" stroke-opacity=".35" stroke-dasharray="2 8" stroke-width="2" class="ringdash"/>
+        <circle cx="200" cy="200" r="160" fill="url(#rg)" stroke="#c9a54a" stroke-width="2.5"/>
+        <g fill="none" stroke="#c9a54a" stroke-opacity=".28"><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="80"/><circle cx="200" cy="200" r="40"/><path d="M40 200h320M200 40v320M87 87l226 226M313 87L87 313" stroke-opacity=".14"/></g>
+        <g fill="#c9a54a" font-family="Courier New,monospace" font-size="10" opacity=".7"><text x="204" y="36">N</text><text x="366" y="204">O</text><text x="204" y="372">S</text><text x="24" y="204">W</text></g>
+        <g clip-path="url(#rc)"><path class="sweep" d="M200 200L360 200A160 160 0 0 0 313 87Z" fill="url(#sw)"/></g>
+        <circle cx="200" cy="200" r="5" fill="#c9a54a"/>
+        <g class="cross" fill="none" stroke="#e0242b" stroke-width="1.6"><circle cx="262" cy="150" r="10"/><path d="M262 134v8M262 158v8M246 150h8M270 150h8"/></g>
+        <a class="orb" href="#escape" aria-label="Escape Rooms"><title>Escape Rooms</title><g transform="translate(300 236)"><circle class="ping" r="24" fill="none" stroke="#c9a54a"/><circle r="24" fill="#121214" stroke="#c9a54a" stroke-width="2"/><text y="8" text-anchor="middle" font-size="24">🔐</text></g></a>
+        <a class="orb" href="#grammatik" aria-label="Grammatikübungen"><title>Grammatikübungen</title><g transform="translate(118 118)"><circle class="ping" r="24" fill="none" stroke="#c9a54a"/><circle r="24" fill="#121214" stroke="#c9a54a" stroke-width="2"/><text y="8" text-anchor="middle" font-size="24">📚</text></g></a>
+        <a class="orb" href="/randomizer/" aria-label="Freiwilligen-Automat"><title>Freiwilligen-Automat</title><g transform="translate(146 296)"><circle class="ping" r="21" fill="none" stroke="#c9a54a"/><circle r="21" fill="#121214" stroke="#c9a54a" stroke-width="2"/><text y="7" text-anchor="middle" font-size="21">🎰</text></g></a>
+        <a class="orb" href="#meine" aria-label="Meine Seiten"><title>Meine Seiten</title><g transform="translate(292 96)"><circle class="ping" r="21" fill="none" stroke="#c9a54a"/><circle r="21" fill="#121214" stroke="#c9a54a" stroke-width="2"/><text y="7" text-anchor="middle" font-size="21">⭐</text></g></a>
+        <a class="orb" href="#religion" aria-label="Religion"><title>Religion</title><g transform="translate(72 224)"><circle class="ping" r="21" fill="none" stroke="#c9a54a"/><circle r="21" fill="#121214" stroke="#c9a54a" stroke-width="2"/><text y="7" text-anchor="middle" font-size="21">✝️</text></g></a>
       </g></svg>
     </div>
   </div>
@@ -458,7 +524,7 @@ footer p{border-top:0!important;font-weight:700;background:rgba(15,29,51,.55);-w
 <main class="wrap" id="panels"></main>
 <div class="wrap" style="text-align:center;margin:28px auto 0"><button type="button" onclick="window.LWGate&&LWGate.lock()" style="border:1px solid rgba(216,173,116,.5);background:rgba(255,255,255,.08);color:inherit;border-radius:99px;padding:8px 16px;font:700 14px 'Nunito Sans',system-ui,sans-serif;cursor:pointer;opacity:.8">🔒 Dieses Gerät wieder sperren</button></div>
 <footer class="wrap" aria-hidden="true"></footer>
-<div id="warp" aria-hidden="true"><canvas id="wc"></canvas><div class="dest"><div class="big" id="wIco"></div><div class="lab">Betrete …</div><div class="ttl" id="wTtl"></div></div></div>
+<div id="warp" aria-hidden="true"><canvas id="wc"></canvas><div class="dest"><div class="big" id="wIco"></div><div class="lab">Mission wird geladen …</div><div class="ttl" id="wTtl"></div></div></div>
 <script>
 {
 /* ======================================================================
@@ -547,7 +613,7 @@ function card(i, s, showSec) {
     ]),
     el("div", { className: "tags" }, tags),
     ...(pairEl ? [pairEl] : []),
-    el("span", { className: "go", textContent: "Los geht’s", ariaHidden: "true" })
+    el("span", { className: "go", textContent: "Mission starten", ariaHidden: "true" })
   ]);
   c.style.setProperty("--t", TINTS[(i._k ??= n++) % TINTS.length]);
   return c;
@@ -801,7 +867,7 @@ function warpTo(a) {
   warp.style.setProperty("--wx", x + "px"); warp.style.setProperty("--wy", y + "px");
   document.getElementById("wIco").textContent = a.querySelector(".ico").textContent;
   document.getElementById("wTtl").textContent = a.querySelector("h3").textContent;
-  warp.querySelector(".lab").textContent = "Betrete …";
+  warp.querySelector(".lab").textContent = "Mission wird geladen …";
   warp.className = "on wgo"; streaks(2100, x, y, false);
   warpSnd(); fadeBgm(0, 1.4);
   setTimeout(() => { location.href = href; }, 2000);
