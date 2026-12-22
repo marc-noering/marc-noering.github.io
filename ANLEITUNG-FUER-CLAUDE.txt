@@ -129,3 +129,13 @@ Vor jedem Löschen (Namen, Klassen, Karten, Tickets …) eine kurze Bestätigung
 
 ## Datenschutz
 Keine echten Nachnamen oder Noten von Lernenden in die Seiten schreiben – die Seiten sind öffentlich.
+
+
+## NEU SEIT UPDATE 1.2 (22.12.2026) – geht älteren Angaben oben vor
+- Startseite im neuen Design: Kacheln weiter in `SECTIONS` in `index.html`. Zusätzlich je Adresse ein Eintrag in `portraits`
+  (kurze Beschreibung, Schlagworte, Bildname aus `galaxie-v2/assets/`), sonst erscheint das Bild `nebel`.
+- Die Lehrkraft kann Kacheln per Stift ändern; diese Änderungen liegen im Google-Script und gehen den Texten in `index.html` vor.
+- Missionen der Academy stehen in `academy/missionen.js` (nicht mehr in `academy/index.html`).
+- Klassen stehen in `academy/klassen.js`. Codes nicht ändern (sonst gehen verteilte Links/QR-Codes kaputt). Neue Seiten für Lernende
+  auch in `ACA_ALLE` ergänzen. Hat die Lehrkraft die Missionen einer Klasse unter `/academy-klassen/` geändert, gilt die Liste dort.
+- Alte Startseite: `_archiv/startseite-vor-update-1-2.html`.
